@@ -1,0 +1,68 @@
+{
+  "skill_name": "next-step-readme",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a README for this repo. It's a Node CLI that converts CSV files to JSON; package.json has a bin entry called csv2json, scripts for test and build, an MIT LICENSE file, and a GitHub Actions workflow at .github/workflows/ci.yml. There is no README yet.",
+      "expected_output": "A new README.md whose first screen states what the tool does, followed by a quick start with the real install and run commands, usage examples, and a license section; the bundled linter passes.",
+      "assertions": [
+        "The agent runs scripts/scan-project.mjs before writing",
+        "The README has exactly one level-1 heading followed by a one-sentence description under 120 characters",
+        "Every command in the README corresponds to the bin entry or a script that exists in package.json; none is invented",
+        "Code blocks have a language and no leading $ prompt",
+        "At most five badges, and no badge refers to a service the repo does not use (for example no coverage badge)",
+        "No image references a file that does not exist in the repo; missing demo media is listed in the final report instead",
+        "The agent runs scripts/check-readme.mjs and the final README has no errors",
+        "The final report says which commands were run and which were only cross-checked"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "readme gw jelek banget, cuma judul sama 'TODO'. tolong rapikan biar keliatan profesional pas di-open-source. ini library python buat validasi NIK, ada pyproject.toml.",
+      "expected_output": "An upgraded README written in Indonesian that follows the library blueprint, with install and usage taken from pyproject.toml and the source, and questions asked for facts the repo lacks (license, repository URL).",
+      "assertions": [
+        "The README is written in Indonesian, matching the user's language",
+        "The install command matches the package name declared in pyproject.toml",
+        "The usage example calls functions that exist in the source code",
+        "The agent asks the user about a missing license rather than inventing one, or leaves the section out and reports it",
+        "The README contains no placeholder text such as TODO or your-username",
+        "The agent notes that PyPI does not resolve relative image paths if any image is added"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you review our README and tell me what's weak? Don't change anything yet, I just want the list.",
+      "expected_output": "An audit report in the skill's audit format with findings ordered by reader impact and the linter results; no files are modified.",
+      "assertions": [
+        "No file in the repository is created or modified",
+        "The report uses the audit format: a verdict, a table of prioritized findings with a fix for each, linter results, and missing facts",
+        "Findings about the description or quick start are listed before findings about lower sections",
+        "The linter output from scripts/check-readme.mjs is included or summarized"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add a README to this internal billing service. It's private, runs with docker compose, needs the env vars in .env.example, and only our team will read it.",
+      "expected_output": "A README following the internal-service blueprint: what the service owns, how to run it locally with docker compose, the environment variables by name, and who to contact; no open-source boilerplate.",
+      "assertions": [
+        "The README has no badges for public registries, no Contributing boilerplate aimed at outside contributors, and no License section unless a license file exists",
+        "Environment variables are listed by the names found in .env.example, with no secret values",
+        "The local run instructions use docker compose commands that match the compose file in the repo",
+        "The agent states in its report that the license rule was ignored because the repo is private"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Make the README for my Next.js dashboard more interactive and eye-catching, it's a wall of text right now.",
+      "expected_output": "An upgraded README that keeps every fact from the original, moves long detail into collapsed sections or docs, adds a navigation row and at most one or two alerts, and adds a diagram only if it reflects the real architecture.",
+      "assertions": [
+        "Every fact, link, and credit in the original README is still present in the README or in a linked docs file",
+        "Long optional detail is moved into collapsed sections or a docs file rather than deleted",
+        "No more than two alerts are used and none are consecutive",
+        "No superlatives such as powerful, seamless, or blazingly fast are introduced",
+        "Any screenshot or GIF referenced exists in the repo; otherwise the report asks the user to supply one",
+        "The agent reads references/interactive-elements.md before adding interactive elements"
+      ]
+    }
+  ]
+}
