@@ -1,0 +1,16 @@
+{
+  "name": "next-step-readme",
+  "version": "0.1.0",
+  "description": "An Agent Skill that writes, upgrades, and audits project READMEs from facts in your repo, then lints the result.",
+  "author": {
+    "name": "MAJIIDMN",
+    "url": "https://github.com/MAJIIDMN"
+  },
+  "homepage": "https://github.com/MAJIIDMN/next-step-readme#readme",
+  "repository": "https://github.com/MAJIIDMN/next-step-readme",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skills"
+  ]
+}

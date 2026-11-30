@@ -1,0 +1,48 @@
+{
+  "name": "next-step-readme",
+  "version": "0.1.0",
+  "description": "An Agent Skill that writes, upgrades, and audits project READMEs from facts in your repo, then lints the result.",
+  "type": "module",
+  "bin": {
+    "next-step-readme": "bin/install.mjs"
+  },
+  "files": [
+    "skills",
+    "bin",
+    ".claude-plugin"
+  ],
+  "scripts": {
+    "new": "node scripts/new-skill.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "check": "node scripts/validate.mjs --strict && node --test",
+    "link": "node scripts/link.mjs",
+    "unlink": "node scripts/link.mjs --unlink",
+    "setup": "node scripts/setup.mjs",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "claude-skills",
+    "ai-agents"
+  ],
+  "author": "MAJIIDMN",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MAJIIDMN/next-step-readme.git"
+  },
+  "homepage": "https://github.com/MAJIIDMN/next-step-readme#readme",
+  "bugs": {
+    "url": "https://github.com/MAJIIDMN/next-step-readme/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

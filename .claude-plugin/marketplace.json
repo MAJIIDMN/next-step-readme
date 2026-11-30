@@ -1,0 +1,14 @@
+{
+  "name": "next-step-readme",
+  "description": "An Agent Skill that writes, upgrades, and audits project READMEs from facts in your repo, then lints the result.",
+  "owner": {
+    "name": "MAJIIDMN"
+  },
+  "plugins": [
+    {
+      "name": "next-step-readme",
+      "source": "./",
+      "description": "An Agent Skill that writes, upgrades, and audits project READMEs from facts in your repo, then lints the result."
+    }
+  ]
+}
